@@ -1,0 +1,388 @@
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Exo+2:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* eFootball Rekber Design System - Bold Vibrant Theme */
+
+@layer base {
+  :root {
+    /* Deep Blue Background */
+    --background: 232 60% 8%;
+    --foreground: 0 0% 98%;
+
+    /* Card */
+    --card: 232 55% 12%;
+    --card-foreground: 0 0% 98%;
+
+    /* Popover */
+    --popover: 232 55% 14%;
+    --popover-foreground: 0 0% 98%;
+
+    /* Primary - Neon Green (eFootball signature) */
+    --primary: 130 100% 50%;
+    --primary-foreground: 232 60% 8%;
+
+    /* Secondary - Hot Pink / Magenta */
+    --secondary: 320 100% 55%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Muted */
+    --muted: 232 40% 18%;
+    --muted-foreground: 230 15% 55%;
+
+    /* Accent - Electric Blue */
+    --accent: 220 100% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive - Bright Red */
+    --destructive: 0 90% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Success - Neon Green */
+    --success: 130 100% 45%;
+    --success-foreground: 232 60% 8%;
+
+    /* Warning - Vivid Yellow/Orange */
+    --warning: 45 100% 55%;
+    --warning-foreground: 232 60% 8%;
+
+    /* Border & Input */
+    --border: 232 35% 22%;
+    --input: 232 40% 15%;
+    --ring: 130 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Sidebar */
+    --sidebar-background: 232 55% 10%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 130 100% 50%;
+    --sidebar-primary-foreground: 232 60% 8%;
+    --sidebar-accent: 232 40% 16%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 232 35% 20%;
+    --sidebar-ring: 130 100% 50%;
+
+    /* Custom Glow Effects */
+    --glow-primary: 0 0 20px hsl(130 100% 50% / 0.5);
+    --glow-secondary: 0 0 20px hsl(320 100% 55% / 0.5);
+    --glow-accent: 0 0 30px hsl(220 100% 55% / 0.3);
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(130 100% 50%), hsl(220 100% 55%));
+    --gradient-hot: linear-gradient(135deg, hsl(320 100% 55%), hsl(0 90% 55%));
+    --gradient-dark: linear-gradient(180deg, hsl(232 55% 12%), hsl(232 60% 6%));
+    --gradient-card: linear-gradient(145deg, hsl(232 55% 14%), hsl(232 55% 8%));
+  }
+
+  .light {
+    /* Light mode - eFootball bright variant */
+    --background: 220 20% 97%;
+    --foreground: 232 50% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 232 50% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 232 50% 12%;
+
+    --primary: 130 80% 35%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 320 80% 45%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 220 15% 90%;
+    --muted-foreground: 220 10% 40%;
+
+    --accent: 220 85% 48%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 80% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 130 70% 32%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 45 90% 45%;
+    --warning-foreground: 45 90% 10%;
+
+    --border: 220 15% 82%;
+    --input: 220 15% 88%;
+    --ring: 130 80% 35%;
+
+    --sidebar-background: 220 20% 96%;
+    --sidebar-foreground: 232 50% 15%;
+    --sidebar-primary: 130 80% 35%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 15% 92%;
+    --sidebar-accent-foreground: 232 50% 12%;
+    --sidebar-border: 220 15% 82%;
+    --sidebar-ring: 130 80% 35%;
+
+    --glow-primary: 0 0 15px hsl(130 80% 35% / 0.2);
+    --glow-secondary: 0 0 15px hsl(320 80% 45% / 0.2);
+    --glow-accent: 0 0 20px hsl(220 85% 48% / 0.15);
+
+    --gradient-primary: linear-gradient(135deg, hsl(130 80% 35%), hsl(220 85% 48%));
+    --gradient-hot: linear-gradient(135deg, hsl(320 80% 45%), hsl(0 80% 50%));
+    --gradient-dark: linear-gradient(180deg, hsl(220 20% 97%), hsl(220 20% 93%));
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(220 20% 96%));
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: 'Exo 2', system-ui, sans-serif;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    background-attachment: fixed;
+  }
+
+  .dark body,
+  :root:not(.light) body {
+    background-image: 
+      radial-gradient(ellipse at top, hsl(232 55% 14%) 0%, transparent 50%),
+      radial-gradient(ellipse at bottom right, hsl(320 100% 55% / 0.04) 0%, transparent 40%),
+      radial-gradient(ellipse at bottom left, hsl(130 100% 50% / 0.03) 0%, transparent 40%);
+  }
+
+  .light body {
+    background-image: 
+      radial-gradient(ellipse at top, hsl(220 20% 94%) 0%, transparent 50%),
+      radial-gradient(ellipse at bottom right, hsl(130 80% 35% / 0.03) 0%, transparent 40%);
+  }
+
+  /* Scrollbar Styling - Dark Mode */
+  .dark ::-webkit-scrollbar,
+  :root:not(.light) ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .dark ::-webkit-scrollbar-track,
+  :root:not(.light) ::-webkit-scrollbar-track {
+    background: hsl(232 55% 10%);
+  }
+
+  .dark ::-webkit-scrollbar-thumb,
+  :root:not(.light) ::-webkit-scrollbar-thumb {
+    background: hsl(232 35% 28%);
+    border-radius: 4px;
+  }
+
+  .dark ::-webkit-scrollbar-thumb:hover,
+  :root:not(.light) ::-webkit-scrollbar-thumb:hover {
+    background: hsl(130 100% 50%);
+  }
+
+  /* Scrollbar Styling - Light Mode */
+  .light ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .light ::-webkit-scrollbar-track {
+    background: hsl(220 20% 95%);
+  }
+
+  .light ::-webkit-scrollbar-thumb {
+    background: hsl(220 15% 75%);
+    border-radius: 4px;
+  }
+
+  .light ::-webkit-scrollbar-thumb:hover {
+    background: hsl(130 80% 35%);
+  }
+}
+
+@layer components {
+  /* Glassmorphism Card */
+  .glass-card {
+    @apply bg-card/90 backdrop-blur-xl border border-border/50 shadow-xl;
+  }
+
+  .dark .glass-card,
+  :root:not(.light) .glass-card {
+    background-image: linear-gradient(
+      145deg,
+      hsl(232 55% 15% / 0.8),
+      hsl(232 55% 8% / 0.9)
+    );
+  }
+
+  .light .glass-card {
+    background-image: linear-gradient(
+      145deg,
+      hsl(0 0% 100% / 0.9),
+      hsl(220 20% 97% / 0.95)
+    );
+    border-color: hsl(220 15% 85%);
+  }
+
+  /* Neon Border Effect */
+  .neon-border {
+    @apply relative;
+    box-shadow: 
+      inset 0 0 0 1px hsl(130 100% 50% / 0.2),
+      0 0 15px hsl(130 100% 50% / 0.1);
+  }
+
+  .neon-border:hover {
+    box-shadow: 
+      inset 0 0 0 1px hsl(130 100% 50% / 0.4),
+      0 0 25px hsl(130 100% 50% / 0.2);
+  }
+
+  /* Glow Text */
+  .text-glow {
+    text-shadow: 0 0 10px hsl(130 100% 50% / 0.5);
+  }
+
+  .text-glow-strong {
+    text-shadow: 0 0 20px hsl(130 100% 50% / 0.8), 0 0 40px hsl(130 100% 50% / 0.4);
+  }
+
+  /* Display Font */
+  .font-display {
+    font-family: 'Chakra Petch', monospace;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* Gradient Text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  /* Hot Gradient Text */
+  .gradient-text-hot {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-hot);
+  }
+
+  /* Status Badges */
+  .badge-wts {
+    @apply bg-success/20 text-success border border-success/30;
+  }
+
+  .badge-wtb {
+    @apply bg-accent/20 text-accent border border-accent/30;
+  }
+
+  .badge-pending {
+    @apply bg-warning/20 text-warning border border-warning/30;
+  }
+
+  .badge-completed {
+    @apply bg-primary/20 text-primary border border-primary/30;
+  }
+
+  /* Animated Glow Ring */
+  .glow-ring {
+    @apply relative;
+  }
+
+  .glow-ring::before {
+    content: '';
+    @apply absolute inset-0 rounded-full opacity-0 transition-opacity duration-300;
+    box-shadow: 0 0 30px hsl(130 100% 50% / 0.6);
+  }
+
+  .glow-ring:hover::before {
+    @apply opacity-100;
+  }
+
+  /* Interactive Card Hover */
+  .hover-lift {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .hover-lift:hover {
+    @apply -translate-y-1;
+    box-shadow: 
+      0 10px 40px -10px hsl(130 100% 50% / 0.15),
+      0 0 0 1px hsl(130 100% 50% / 0.1);
+  }
+
+  /* Pulse Animation */
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 15px hsl(130 100% 50% / 0.3);
+    }
+    50% {
+      box-shadow: 0 0 30px hsl(130 100% 50% / 0.5);
+    }
+  }
+
+  /* Online Status Indicator */
+  .status-online {
+    @apply w-3 h-3 rounded-full bg-success;
+    box-shadow: 0 0 10px hsl(130 100% 45% / 0.8);
+  }
+
+  .status-offline {
+    @apply w-3 h-3 rounded-full bg-muted-foreground/50;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-slide-in-left {
+    animation: slideInLeft 0.3s ease-out forwards;
+  }
+
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.2s ease-out forwards;
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
